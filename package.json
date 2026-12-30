@@ -40,22 +40,27 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "docs": "documentation build src/** -f html -o docs",
+    "docs": "jsdoc -r src -d docs",
     "prepare": "husky"
   },
   "dependencies": {
     "@agentclientprotocol/sdk": "0.14.1",
     "split2": "^4.2.0"
   },
-  "optionalDependencies": {
-    "@sourcegraph/amp-sdk": "^0.1.0"
+  "peerDependencies": {
+    "@sourcegraph/amp-sdk": "^0.1.0-0"
+  },
+  "peerDependenciesMeta": {
+    "@sourcegraph/amp-sdk": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^4.0.16",
-    "documentation": "^14.0.3",
     "eslint": "^9.39.2",
     "eslint-config-prettier": "^10.1.8",
     "husky": "^9.1.7",
+    "jsdoc": "^4.0.5",
     "lint-staged": "^16.2.7",
     "prettier": "^3.7.4",
     "vitest": "^4.0.15"
